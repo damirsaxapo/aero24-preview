@@ -92,7 +92,7 @@ dialog[data-view=calendar]{width:min(466px,calc(100vw - 36px));--pad:26px}
 .ticket-top{padding:var(--ticket-pad) var(--ticket-pad) 9px}
 .t-head,.itinerary,.t-item,.stub>div,.stub p{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .t-head{justify-content:flex-start;gap:12px;font-size:17px;font-weight:760;line-height:1.4}
-.t-head>span{display:grid;place-items:center;background:var(--blue);color:white;border-radius:50%;width:43px;height:43px}
+.t-head>span:first-child{display:grid;place-items:center;background:var(--blue);color:white;border-radius:50%;width:43px;height:43px;flex-shrink:0}
 .t-head .ic-plane{width:24px;height:24px}
 .ticket small,.itinerary time,.t-detail{display:block;font-size:13px;font-weight:560;color:var(--gray);letter-spacing:-.01em}
 .itinerary{padding:18px 0;margin:18px 0 16px;border-block:1px solid #d5e0f6;line-height:1.35}
@@ -266,7 +266,7 @@ dialog[data-view=gallery]{color:white;width:min(960px,96vw);background:#0b1528;m
 @media(prefers-reduced-motion:reduce){
   dialog[open],dialog::backdrop{animation:none}
 }
-.ticket-plate{margin-left:auto;border:1px solid #ccd8f4;border-radius:8px;background:white;max-width:48%;font-size:14px;letter-spacing:0;padding:5px 8px;overflow-wrap:anywhere;text-align:center}
+.ticket-plate{margin-left:auto;border:1px solid #b7c8e5;border-radius:7px;background:white;max-width:48%;font-size:14px;letter-spacing:.015em;font-weight:780;padding:5px 8px;overflow-wrap:anywhere;text-align:center;line-height:1.35}
 @media(max-width:375px){
   .ticket-plate{font-size:12px;max-width:39%;padding:4px}
   .t-head{gap:7px}
