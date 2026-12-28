@@ -46,8 +46,7 @@ dialog :focus-visible{outline-offset:1px}
 [aria-pressed=true] .radio{color:white;background:var(--blue);border-color:var(--blue)}
 /* Range picker */
 dialog[data-view=calendar]{width:min(466px,calc(100vw - 36px));--pad:26px}
-.cal-part input:lang(en){width:119px}
-@media(min-width:551px){.cal-part input:not(:lang(ru)){min-width:100px}}
+@media(min-width:551px){.cal-part input{width:100px}}
 .cal-page{padding:0 var(--pad) 19px}
 .cal-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cal-part{display:flex;align-items:center;gap:4px;background:var(--light);border-radius:16px;padding:8px 10px 8px 14px;border:1.5px solid transparent;transition:background .16s ease,border-color .16s ease}

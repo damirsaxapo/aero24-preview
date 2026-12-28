@@ -54,12 +54,13 @@ function update(){
   for(const [key,i] of [['start','arrival'],['finish','departure']]){
     const b=$(`[data-do="${i}"]`);
     b.title=fmt(s[key],true);
-    b.setAttribute('aria-label',(i==='arrival'?'Заезд ':'Выезд ')+b.title+', '+s[i==='arrival'?'inTime':'outTime']);
+    const year=$('.sr',b);
+    if(year)year.textContent=', '+dayDate(s[key]).getUTCFullYear()+' год';
   }
   $$('[data-pick]').forEach((btn,i)=>{
     const selected=i===s.spot;
     btn.setAttribute('aria-pressed',selected);
-    btn.setAttribute('aria-label','Выбрать · '+lots[i].title);
+    btn.setAttribute('aria-label',(selected?'Выбрано · ':'Выбрать · ')+lots[i].title);
     btn.innerHTML=selected?icon('check')+'Выбрано':'Выбрать';
   });
 }
@@ -91,6 +92,7 @@ function dates(choose,parent){
   showPanel('calendar','Даты и время','<div id="cal"></div>',parent);
   DatePickerCompact($('#cal'),state,choose==='arrival'?'start':'finish',draft=>total({...state,...draft}),draft=>{
     Object.assign(state,draft);
+    if(guest.sampleTime)Object.assign(guest,sampleFlight());
     update();
     back();
   });
@@ -187,6 +189,10 @@ function advance(amount){
 }
 // The preview keeps typed values in memory only. They are never put into links or sent.
 let guest={};
+function sampleFlight(){
+  const at=Math.max(when(state.start,state.inTime),when(state.finish,state.outTime)-40*60000);
+  return {landing:stamp(Math.floor(at/dayMs)),hour:new Date(at).toISOString().slice(11,16),sampleTime:true};
+}
 const field=(key,label,type='text',extra='')=>`<label class="field" for="f-${key}"><span>${label}</span>
   <input type="${type}" id="f-${key}" data-field="${key}" aria-describedby="hint-${key}" autocomplete="off" ${extra}>
   <small id="hint-${key}" aria-live="polite"></small></label>`;
@@ -251,15 +257,12 @@ function checkOut(){
     const f=e.target,key=f.dataset.field;
     if(!key)return;
     guest[key]=f.type==='checkbox'?f.checked:f.value;
+    if(key==='hour'||key==='landing')guest.sampleTime=false;
     clearError(key==='foreign'?'plate':key);
     if(key==='foreign')plateLabel();
   };
   $('#sample').onclick=()=>{
-    const sampleTime=when(state.start,state.inTime);
-    const end=when(state.finish,state.outTime);
-    const at=Math.max(sampleTime,end-40*60000);
-    guest={name:'Анна Петрова',phone:'+7 900 000-00-00',plate:'А123ВС 116',foreign:false,flight:'SU 1190',
-      landing:stamp(Math.floor(at/dayMs)),hour:new Date(at).toISOString().slice(11,16)};
+    guest={name:'Анна Петрова',phone:'+7 900 000-00-00',plate:'А123ВС 116',foreign:false,flight:'SU 1190',...sampleFlight()};
     fillFields();
     $('#sample').innerHTML=icon('check')+' Пример готов';
     $('#sample').setAttribute('aria-live','polite');

@@ -17,10 +17,10 @@
   <link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="dialog.css">
+  <link rel="stylesheet" href="dialog.css?v=2">
   <script defer src="icons.js"></script>
-  <script defer src="ui.js"></script>
-  <script defer src="parking.js"></script>
+  <script defer src="ui.js?v=2"></script>
+  <script defer src="parking.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#booking">Перейти к бронированию</a>
@@ -51,10 +51,10 @@
     <section class="reservation wrap" id="booking" aria-label="Рассчитать и забронировать">
       <div class="booking-bar">
         <button data-do="arrival" class="choice" aria-haspopup="dialog">
-          <i data-icon="calendar"></i><span><small>Заезд</small><strong data-val="start">Выберите дату</strong></span>
+          <i data-icon="calendar"></i><span><small>Заезд</small> <strong data-val="start">Выберите дату</strong><span class="sr"></span></span>
         </button>
         <button data-do="departure" class="choice" aria-haspopup="dialog">
-          <i data-icon="calendar"></i><span><small>Выезд</small><strong data-val="finish">Выберите дату</strong></span>
+          <i data-icon="calendar"></i><span><small>Выезд</small> <strong data-val="finish">Выберите дату</strong><span class="sr"></span></span>
         </button>
         <button data-do="spot" class="choice" aria-haspopup="dialog">
           <i data-icon="park"></i><span><small>Парковка</small><strong data-val="spot">Открытая</strong></span><i data-icon="down"></i>
@@ -110,7 +110,7 @@
   <span>Демо для просмотра · заявки не отправляются</span>
   <a class="thin-link" href="mailto:info.parking116@mail.ru">info.parking116@mail.ru</a>
 </div></footer>
-<div id="dock" hidden><div class="wrap"><button data-do="price" aria-label="Показать расчёт стоимости"><small data-val="days"></small><b data-val="sum"></b></button><button class="action" data-do="checkout">Забронировать<i data-icon="arrow"></i></button></div></div>
+<div id="dock" hidden><div class="wrap"><button data-do="price"><small data-val="days"></small><b data-val="sum"></b><span class="sr">Показать расчёт стоимости</span></button><button class="action" data-do="checkout">Забронировать<i data-icon="arrow"></i></button></div></div>
 <dialog id="dialog" aria-labelledby="modal-heading">
   <div class="window"><div id="body-dialog"></div></div>
 </dialog>

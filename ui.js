@@ -179,7 +179,7 @@ function DatePickerCompact(host, initial, target, estimate, onApply) {
 // The itinerary, itemized list and solid ticket stub show the parking estimate.
 function FlightTicket({s,space,ride,days,total,editable=false,summary=false}){
   const edit=(key,caption,visible)=>editable ?
-    `<button type="button" class="ticket-edit" data-edit="${key}" aria-label="Изменить ${caption}">${visible} ${icon('edit')}</button>` : visible;
+    `<button type="button" class="ticket-edit" data-edit="${key}" aria-label="${visible} · изменить ${caption}">${visible} ${icon('edit')}</button>` : visible;
   const entry=(cost,name,detail)=>`<div class="t-item"><div>${name}<small>${detail}</small></div><b>${cost}</b></div>`;
   return `<article class="ticket" aria-label="Расчёт стоимости парковки">
     <div class="ticket-top">
