@@ -347,3 +347,16 @@ html{scroll-padding-bottom:84px}
   .book{min-height:50px}
   .reservation{padding-top:11px}
 }
+/* Keep the estimate and CTA together on wide laptops and short desktop windows. */
+@media(min-width:1011px) and (min-aspect-ratio: 17/10) and (max-height:900px){
+  .top{height:clamp(64px,9.3svh,85px)}
+  .sky{height:clamp(375px,calc(100svh - 185px),min(39.4vw,646px));aspect-ratio:auto;background:linear-gradient(180deg,#c8e6ff,#e6f4ff 79%,#eee 80%)}
+  .sky .plane{width:auto;height:100%;max-width:100%;inset:0 0 auto auto;mask-image:linear-gradient(to right,transparent,#000 22%)}
+  .sky:after{background:linear-gradient(110deg,#f3fbff88 5%,transparent 52%)}
+  .hero-copy{top:45%}
+  h1,.headline-price{font-size:min(4.44vw,8.35svh,74px)}
+  .features{margin-top:clamp(16px,3.8svh,31px)}
+  .reservation{margin-top:max(-3.85vw,-8.7svh);padding-top:clamp(14px,2.4svh,20px)}
+  .cost-row{min-height:51px;margin-top:12px}
+  .book{min-height:clamp(53px,8.1svh,67px)}
+}
