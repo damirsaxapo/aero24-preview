@@ -7,6 +7,7 @@ const lots = [
   {title:'Крытая',desc:'Под крышей, без отопления',image:'covered',rate:200},
   {title:'Тёплый бокс',desc:'В отапливаемом помещении',image:'heated',rate:300}
 ];
+const passengerLimit = 5;
 const rides = [
   {title:'Не нужен',price:0,desc:'Только парковка'},
   {title:'До аэропорта',price:600,desc:'С парковки к вылету'},
@@ -19,7 +20,7 @@ const photos = [
   ['heated','Тёплый бокс','Машины в отапливаемом боксе'],
   ['van','Трансфер','Белый автомобиль трансфера'],
   ['gate','Въезд на парковку','Зелёные ворота с белым КПП'],
-  ['road','Подъезд к АЭРО24','Дорога к парковке в Кирби'],
+  ['road','Подъезд к АЭРО24','Съезд с дороги к парковке АЭРО24'],
   ['lounge','Зона ожидания','Место для отдыха на парковке']
 ];
 const modal=$('#dialog'), content=$('#body-dialog'), dock=$('#dock');
@@ -32,24 +33,33 @@ const ticket = (editable=false,summary=false) => FlightTicket({
 });
 function renderLots(){
   $('#lot-grid').innerHTML=lots.map((item,i)=>`
-    <article class="lot">
+    <article class="lot magic-card" data-index="${i}">
       <button class="lot-photo" data-photo="${i}" aria-label="Увеличить фото · ${item.title}">
         <img loading="lazy" decoding="async" src="assets/${item.image}.webp" alt="${photos[i][2]}">
         <span class="lot-view">${icon('expand')}</span>
       </button>
-      <div class="lot-bottom"><div><h3>${item.title}</h3><p>${item.desc}</p></div></div>
-      <div class="lot-info"><span class="lot-rate">${roubles(item.rate)} <small>/ день</small></span><button class="pick" data-pick="${i}" type="button"></button></div>
+      <div class="lot-copy">
+        <div class="lot-bottom"><h3>${item.title}</h3><span class="lot-rate">${roubles(item.rate)} <small>/ день</small></span></div>
+        <p>${item.desc}</p>
+        <div class="lot-info"><span class="quote"><small data-val="sumlabel"></small><b data-rate="${item.rate}"></b></span>
+          <button class="pick" data-pick="${i}" type="button"></button>
+        </div>
+      </div>
     </article>`).join('');
 }
 function update(){
   const s=state;
   const values={
     start:fmt(s.start)+', '+s.inTime,finish:fmt(s.finish)+', '+s.outTime,
-    spot:lots[s.spot].title,ride:rides[s.ride].title,
-    sumlabel:'За '+period(days(s)),days:period(days(s)),sum:roubles(total(s)),
+    spot:lots[s.spot].title,ride:s.ride?rides[s.ride].title:'Добавить',
+    range:fmt(s.start)+' — '+fmt(s.finish),sumlabel:'За '+period(days(s)),sum:roubles(total(s)),
     rideCTA:s.ride?'Изменить трансфер':'Добавить трансфер'
   };
-  $$('[data-val]').forEach(node=>node.textContent=values[node.dataset.val]);
+  $$('[data-val]').forEach(node=>{
+    if(node.dataset.val==='sum')MagicUI.numberTicker(node,total(s));
+    else node.textContent=values[node.dataset.val];
+  });
+  $$('[data-rate]').forEach(node=>MagicUI.numberTicker(node,days(s)*Number(node.dataset.rate)));
   $('[data-val=rideCTA]').nextElementSibling.outerHTML=icon(s.ride?'edit':'plus');
   for(const [key,i] of [['start','arrival'],['finish','departure']]){
     const b=$(`[data-do="${i}"]`);
@@ -61,7 +71,8 @@ function update(){
     const selected=i===s.spot;
     btn.setAttribute('aria-pressed',selected);
     btn.setAttribute('aria-label',(selected?'Выбрано · ':'Выбрать · ')+lots[i].title);
-    btn.innerHTML=selected?icon('check')+'Выбрано':'Выбрать';
+    btn.innerHTML=selected?icon('check')+'Выбрано':'Выбрать'+icon('arrow');
+    btn.closest('.lot').classList.toggle('picked',selected);
   });
 }
 function showPanel(view,title,html,parent=''){
@@ -75,6 +86,7 @@ function showPanel(view,title,html,parent=''){
   }
   $('#modal-heading').focus({preventScroll:true});
   modal.scrollTop=0;
+  MagicUI.decorate(modal);
 }
 function close(){
   modal.close();
@@ -101,7 +113,7 @@ function choose(kind,parent){
   const spot=kind==='spot', list=spot?lots:rides;
   showPanel(kind,spot?'Выберите парковку':'Трансфер',`
     <div class="panel-pad">
-      <p class="lead">${spot?'Легковой автомобиль · за '+period(days(state))+' без трансфера':'Цена за машину до 4 человек, включая детей'}</p>
+      <p class="lead">${spot?'Легковой автомобиль · за '+period(days(state))+' без трансфера':`Наш микроавтобус — 600 ₽ за поездку для всей группы до ${passengerLimit} человек, включая детей.`}</p>
       <div class="opts">${list.map((o,i)=>`
         <button type="button" data-option="${i}" aria-pressed="${state[kind]===i}">
           ${spot?`<span class="opt-pic"><img src="assets/${o.image}.webp" alt=""></span>`:''}
@@ -109,7 +121,7 @@ function choose(kind,parent){
           <span class="opt-rate">${spot?roubles(o.rate*days(state)):roubles(o.price)}${spot?'<small>'+roubles(o.rate)+'/день</small>':''}</span>
           <span class="radio">${icon('check')}</span>
         </button>`).join('')}</div>
-      ${spot?'':`<p class="panel-note">Время и место встречи согласуйте с водителем. Для обратной поездки нужен номер рейса.</p>`}
+      ${spot?'':`<p class="panel-note">Для встречи в аэропорту укажите обратный рейс. Место согласуйте с водителем. Вас больше ${passengerLimit}? <a class="inline" href="tel:+79270318803">Позвоните на КПП</a>.</p>`}
     </div>`,parent);
   $$('[data-option]',modal).forEach(btn=>btn.onclick=()=>{
     state[kind]=Number(btn.dataset.option);
@@ -209,7 +221,7 @@ function flightFields(){
 }
 function stepper(){
   return `<div class="people">
-    <div><b>Пассажиры</b><small>Включая детей, до 4 человек</small></div>
+    <div><b>Пассажиры</b><small>До ${passengerLimit} человек, включая детей</small></div>
     <div class="counter"><button type="button" class="icon-btn" data-count="-1" aria-label="Уменьшить число пассажиров">${icon('minus')}</button>
       <output id="people" aria-live="polite">${state.people}</output>
       <button type="button" class="icon-btn" data-count="1" aria-label="Увеличить число пассажиров">${icon('plus')}</button>
@@ -219,7 +231,7 @@ function stepper(){
 function step(){
   $('#people').textContent=state.people;
   $('[data-count="-1"]').disabled=state.people<=1;
-  $('[data-count="1"]').disabled=state.people>=4;
+  $('[data-count="1"]').disabled=state.people>=passengerLimit;
 }
 function checkOut(){
   if(checkPeriod(state)){
@@ -231,7 +243,10 @@ function checkOut(){
       <form id="guest" autocomplete="off" novalidate>
         <div class="demo-hint"><div><b>Демоверсия</b><small>Используйте вымышленные данные. Заявка не отправится.</small></div>
         <button type="button" id="sample">Заполнить пример</button></div>
-        <button type="button" class="mobile-plan" data-go="plan"><span><b>${lots[state.spot].title} · ${period(days(state))}</b><small>${fmt(state.start)}, ${state.inTime} — ${fmt(state.finish)}, ${state.outTime}</small><small>Трансфер · ${rides[state.ride].title.toLowerCase()}</small></span>${icon('edit')}</button>
+        <div class="mobile-plan">
+          <button type="button" data-go="plan"><span><b>${lots[state.spot].title} · ${period(days(state))}</b><small>${fmt(state.start)}, ${state.inTime} — ${fmt(state.finish)}, ${state.outTime}</small></span>${icon('edit')}</button>
+          <button type="button" data-edit="ride" class="inline">${state.ride?`Трансфер · ${rides[state.ride].title.toLowerCase()} ${icon('edit')}`:`Добавить трансфер от 600 ₽ ${icon('plus')}`}</button>
+        </div>
         <div class="fields">
           ${field('name','Имя и фамилия','text','placeholder="Анна Петрова" maxlength="90" required')}
           ${field('phone','Телефон','tel','placeholder="+7 900 000-00-00" inputmode="tel" maxlength="23" required')}
@@ -247,7 +262,7 @@ function checkOut(){
     </div>`);
   if(state.ride){
     $$('[data-count]').forEach(b=>b.onclick=()=>{
-      state.people=Math.min(4,Math.max(1,state.people+Number(b.dataset.count)));step();
+      state.people=Math.min(passengerLimit,Math.max(1,state.people+Number(b.dataset.count)));step();
     });
     step();
     if(guest.note)$('.notes').open=true;
@@ -357,8 +372,6 @@ document.addEventListener('click',e=>{
   const ds=b.dataset;
   if('pick' in ds){
     state.spot=Number(ds.pick);update();
-    const box=$('#booking').getBoundingClientRect();
-    if(box.top<0||box.bottom>innerHeight)$('#booking').scrollIntoView({block:'center'});
     return;
   }
   if(!modal.open)trigger=b;
@@ -381,9 +394,10 @@ modal.addEventListener('keydown',e=>{
   }
 });
 const observer=new IntersectionObserver(([entry])=>{
-  dock.hidden=entry.boundingClientRect.bottom>0||entry.isIntersecting;
-});
-observer.observe($('#booking'));
+  dock.hidden=entry.isIntersecting;
+},{rootMargin:'-30px 0px 0px'});
+observer.observe($('.cover'));
 renderLots();
 update();
+MagicUI.init();
 })();

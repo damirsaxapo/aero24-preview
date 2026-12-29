@@ -5,29 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0a111a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
-  <title>АЭРО24 — парковка у аэропорта Казани от 100 ₽ в день</title>
-  <meta name="description" content="Сравните три варианта парковки в Кирби и рассчитайте стоимость с трансфером до аэропорта Казани. Демонстрационная версия без отправки заявок.">
+  <title>АЭРО24 — парковка у аэропорта Казани</title>
+  <meta name="description" content="Рассчитайте стоимость стоянки у аэропорта Казани. Открытая, крытая парковка и тёплый бокс, трансфер к рейсу. Демо без отправки заявок.">
   <meta property="og:title" content="АЭРО24 · Парковка у аэропорта Казани">
-  <meta property="og:description" content="Демоверсия нового сайта. Выберите даты и место, посмотрите расчёт и пример брони.">
-  <meta property="og:image" content="https://damirsaxapo.github.io/aero24-preview/assets/flight.webp">
+  <meta property="og:description" content="Демоверсия нового сайта. Посмотрите фотографии, выберите даты и рассчитайте стоимость парковки.">
+  <meta property="og:image" content="https://damirsaxapo.github.io/aero24-preview/assets/terminal.webp">
   <meta property="og:locale" content="ru_RU">
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="dialog.css?v=3">
-  <script defer src="icons.js"></script>
-  <script defer src="ui.js?v=2"></script>
-  <script defer src="parking.js?v=2"></script>
+  <link rel="icon" href="mark.svg?v=5" type="image/svg+xml">
+  <link rel="preload" href="assets/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/sourceserif4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="dialog.css?v=5">
+  <script defer src="icons.js?v=5"></script>
+  <script defer src="ui.js?v=5"></script>
+  <script defer src="magic.js?v=5"></script>
+  <script defer src="parking.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#booking">Перейти к бронированию</a>
 <header id="top" class="top wrap">
-  <a class="brand" href="#top" aria-label="АЭРО24, в начало"><img src="mark.svg" width="50" height="43" alt=""><span>АЭРО<b>24</b></span></a>
+  <a class="brand" href="#top" aria-label="АЭРО24, в начало"><img src="mark.svg?v=5" width="46" height="36" alt=""><span>АЭРО<span>24</span></span></a>
   <nav aria-label="Разделы сайта">
-    <a href="#parking">Парковки и цены</a><a href="#transfer">Трансфер</a><a href="#route">Как добраться</a><a href="#faq">Вопросы</a>
+    <a href="#parking">Парковка и цены</a><a href="#transfer">Трансфер</a><a href="#route">Как добраться</a><a href="#faq">Вопросы</a>
   </nav>
   <div class="top-actions">
     <a class="phone" href="tel:+79270318803" aria-label="Позвонить на КПП, +7 927 031-88-03"><i data-icon="phone"></i><span>+7 927 031-88-03</span></a>
@@ -37,59 +39,73 @@
 <main>
   <div class="cover">
     <div class="sky">
-      <img class="plane" width="1961" height="802" src="assets/flight.webp" alt="" fetchpriority="high">
+      <img class="plane" width="1881" height="836" src="assets/terminal.webp" alt="" fetchpriority="high">
+    </div>
+    <div class="intro wrap">
       <div class="hero-copy">
-        <a class="locality" href="#route"><i data-icon="pin"></i>Кирби, Татарстан<i data-icon="arrow-up"></i></a>
-        <h1>Парковка<br>у аэропорта Казани</h1>
-        <p class="headline-price">от 100 ₽ в день</p>
+        <a class="locality" href="#route"><i data-icon="pin"></i>Как проехать на КПП<i data-icon="arrow-up"></i></a>
+        <h1>Парковка<br>у аэропорта <em>Казани</em></h1>
         <div class="features">
-          <span><i data-icon="shield"></i>Охрана 24/7</span>
-          <a href="#transfer"><i data-icon="van"></i>Трансфер в аэропорт</a>
+          <span>от 100 ₽ в день</span>
+          <span>Охрана 24/7</span>
+          <a href="#transfer">Трансфер<span class="group-limit">&nbsp;до 5 чел.</span></a>
         </div>
       </div>
+      <button data-photo="0" class="walkthrough" aria-label="Фото парковки, 7 фотографий">
+        <i data-icon="gallery"></i>Фото парковки
+      </button>
     </div>
     <section class="reservation wrap" id="booking" aria-label="Рассчитать и забронировать">
       <div class="booking-bar">
         <button data-do="arrival" class="choice" aria-haspopup="dialog">
-          <i data-icon="calendar"></i><span><small>Заезд</small> <strong data-val="start">Выберите дату</strong><span class="sr"></span></span>
+          <span class="label"><i data-icon="calendar"></i>Заезд</span>
+          <strong data-val="start">Выберите дату</strong><span class="sr"></span>
         </button>
         <button data-do="departure" class="choice" aria-haspopup="dialog">
-          <i data-icon="calendar"></i><span><small>Выезд</small> <strong data-val="finish">Выберите дату</strong><span class="sr"></span></span>
+          <span class="label"><i data-icon="calendar"></i>Выезд</span>
+          <strong data-val="finish">Выберите дату</strong><span class="sr"></span>
         </button>
         <button data-do="spot" class="choice" aria-haspopup="dialog">
-          <i data-icon="park"></i><span><small>Парковка</small><strong data-val="spot">Открытая</strong></span><i data-icon="down"></i>
+          <span class="label"><i data-icon="park"></i>Парковка</span>
+          <span class="with-arrow"><strong data-val="spot">Открытая</strong><i data-icon="down"></i></span>
         </button>
         <button data-do="ride" class="choice" aria-haspopup="dialog">
-          <i data-icon="van"></i><span><small>Трансфер</small><strong data-val="ride">Не нужен</strong></span><i data-icon="down"></i>
+          <span class="label"><i data-icon="van"></i>Трансфер</span>
+          <span class="with-arrow"><strong data-val="ride">Добавить</strong><i data-icon="down"></i></span>
+        </button>
+        <button class="breakdown choice" data-do="price" aria-haspopup="dialog">
+          <span class="label"><span data-val="sumlabel">Стоимость</span><i data-icon="info"></i></span>
+          <b data-val="sum" aria-live="polite"></b>
         </button>
         <button data-do="checkout" class="action book" aria-haspopup="dialog"><span>Забронировать</span><i data-icon="arrow"></i></button>
       </div>
-      <div class="cost-row">
-        <div class="cash"><i data-icon="wallet"></i><span>Без предоплаты.<span class="cash-gap"> </span>При въезде только наличные.</span></div>
-        <button class="breakdown" data-do="price" aria-haspopup="dialog"><span data-val="sumlabel">Стоимость</span><b data-val="sum" aria-live="polite"></b><i data-icon="info"></i></button>
-      </div>
+      <div class="cash"><i data-icon="wallet"></i><span>Без предоплаты. При въезде только наличные.</span></div>
       <noscript>Для расчёта включите JavaScript. Это демонстрационная версия без отправки заявок.</noscript>
     </section>
   </div>
   <section id="parking" class="wrap section lots">
-    <div class="section-top"><h2>Варианты парковки</h2><button class="link" data-do="other">Грузовики и техника<i data-icon="arrow-up"></i></button></div>
+    <div class="section-top">
+      <h2>Выберите парковку</h2>
+      <button class="date-link" data-do="arrival" aria-haspopup="dialog"><i data-icon="calendar"></i><span data-val="range"></span><i data-icon="down"></i></button>
+    </div>
     <div class="lot-grid" id="lot-grid"></div>
+    <div class="lots-foot"><p>Цены за легковой автомобиль без трансфера.</p><button class="link" data-do="other">Грузовики и техника<i data-icon="arrow-up"></i></button></div>
   </section>
-  <section class="wrap section extras" aria-label="Дорога до аэропорта и парковки">
+  <section class="wrap section extras" aria-label="Трансфер и въезд">
     <article id="transfer" class="feature">
       <div class="feature-photo"><button data-photo="3" aria-label="Увеличить фото автомобиля трансфера"><img width="1152" height="864" loading="lazy" src="assets/van.webp" alt="Белый автомобиль трансфера АЭРО24"><span><i data-icon="expand"></i></span></button></div>
       <div class="feature-text">
-        <h2>Трансфер в аэропорт</h2>
-        <p>600 ₽ за машину в одну сторону. До 4 пассажиров, включая детей.</p>
+        <h2>Трансфер <em>к рейсу</em></h2>
+        <p>На нашем микроавтобусе до аэропорта или обратно — 600 ₽ за всю группу до 5 человек, включая детей.</p>
         <button class="sub" data-do="ride"><span data-val="rideCTA">Добавить трансфер</span><i data-icon="plus"></i></button>
         <a class="thin-link" href="tel:+79274780775"><span>Водитель</span> +7 927 478-07-75</a>
       </div>
     </article>
     <article id="route" class="feature">
-      <div class="feature-photo"><button data-photo="4" aria-label="Увеличить фото въезда"><img width="1152" height="864" loading="lazy" src="assets/gate.webp" alt="Зелёные ворота и белая будка АЭРО24 под навесом"><span><i data-icon="expand"></i></span></button></div>
+      <div class="feature-photo"><button data-photo="4" aria-label="Увеличить фото въезда"><img width="1152" height="864" loading="lazy" src="assets/gate.webp" alt="Зелёные ворота с белой будкой КПП АЭРО24"><span><i data-icon="expand"></i></span></button></div>
       <div class="feature-text">
         <h2>Как добраться</h2>
-        <p>Территория Производственная Кирби, здание 1. Въезд через зелёные ворота.</p>
+        <p>Ориентир — зелёные ворота и белая будка КПП. Адрес — территория Производственная Кирби, здание 1.</p>
         <button class="sub" data-do="maps">Построить маршрут<i data-icon="nav"></i></button>
         <a class="thin-link" href="tel:+79270318803"><span>КПП 24/7</span> +7 927 031-88-03</a>
       </div>
@@ -99,18 +115,26 @@
     <div><h2>Частые вопросы</h2><a href="https://yandex.ru/maps/org/aero_24/171204847166/reviews/" class="link" target="_blank" rel="noopener noreferrer">Отзывы на Яндекс Картах<i data-icon="arrow-up"></i></a></div>
     <div class="ask">
       <details><summary>Как считается стоимость?<i data-icon="plus"></i></summary><p>Считаем календарные дни по времени Казани, включая заезд и выезд. С пятницы по воскресенье — 3 дня. На открытой парковке это 300 ₽ без трансфера.</p></details>
-      <details><summary>Где и когда платить?<i data-icon="plus"></i></summary><p>Оплатите весь срок наличными на КПП при въезде. Подготовьте деньги заранее. Если задержитесь, доплатите за дополнительные дни перед выездом.</p></details>
+      <details><summary>Где и когда платить?<i data-icon="plus"></i></summary><p>Оплатите весь срок наличными на КПП при въезде. Если задержитесь, доплатите за дополнительные дни перед выездом.</p></details>
       <details><summary>Как меня встретят после прилёта?<i data-icon="plus"></i></summary><p>Если заказали обратный трансфер, после получения багажа позвоните водителю по номеру <a href="tel:+79274780775">+7 927 478-07-75</a>. Точное место встречи согласуйте с ним.</p></details>
       <details><summary>Что делать, если обратного билета ещё нет?<i data-icon="plus"></i></summary><p>Выберите поездку до аэропорта. Когда купите билет, добавьте встречу по прилёте на странице своей заявки или позвоните на <a href="tel:+79270318803">КПП</a>.</p></details>
     </div>
   </section>
 </main>
 <footer><div class="wrap foot">
-  <a href="#top" class="brand" aria-label="АЭРО24, в начало"><img src="mark.svg" width="43" height="37" alt=""><span>АЭРО<b>24</b></span></a>
+  <a href="#top" class="brand" aria-label="АЭРО24, в начало"><img src="mark.svg?v=5" width="46" height="36" alt=""><span>АЭРО<span>24</span></span></a>
   <span>Демо для просмотра · заявки не отправляются</span>
   <a class="thin-link" href="mailto:info.parking116@mail.ru">info.parking116@mail.ru</a>
 </div></footer>
-<div id="dock" hidden><div class="wrap"><button data-do="price"><small data-val="days"></small><b data-val="sum"></b><span class="sr">Показать расчёт стоимости</span></button><button class="action" data-do="checkout">Забронировать<i data-icon="arrow"></i></button></div></div>
+<div id="dock" hidden><div class="wrap">
+  <div class="dock-edits">
+    <button data-do="arrival" aria-haspopup="dialog"><small>Даты</small><span data-val="range"></span><i data-icon="down"></i></button>
+    <button data-do="spot" aria-haspopup="dialog"><small>Парковка</small><span data-val="spot"></span><i data-icon="down"></i></button>
+    <button data-do="ride" aria-haspopup="dialog"><small>Трансфер</small><span data-val="ride"></span><i data-icon="down"></i></button>
+  </div>
+  <button data-do="price" aria-haspopup="dialog"><small data-val="sumlabel"></small><b data-val="sum"></b><span class="sr">Показать расчёт стоимости</span></button>
+  <button class="action" data-do="checkout" aria-haspopup="dialog">Забронировать<i data-icon="arrow"></i></button>
+</div></div>
 <dialog id="dialog" aria-labelledby="modal-heading">
   <div class="window"><div id="body-dialog"></div></div>
 </dialog>

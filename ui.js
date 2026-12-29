@@ -183,14 +183,14 @@ function FlightTicket({s,space,ride,days,total,editable=false,summary=false}){
   const entry=(cost,name,detail)=>`<div class="t-item"><div>${name}<small>${detail}</small></div><b>${cost}</b></div>`;
   return `<article class="ticket" aria-label="Расчёт стоимости парковки">
     <div class="ticket-top">
-      <div class="t-head"><span>${icon('plane')}</span><div><small>АЭРО24 · Кирби</small>${edit('arrival','даты и время',period(days))}</div></div>
+      <div class="t-head"><span>${icon('plane')}</span><div><small>АЭРО24 · Казань</small>${edit('arrival','даты и время',period(days))}</div></div>
       <div class="itinerary">
         <div><small>Заезд</small><strong>${s.inTime}</strong><time datetime="${stamp(s.start)}">${fmt(s.start,true)}</time></div>
         <span>${icon('plane')}</span>
         <div><small>Выезд</small><strong>${s.outTime}</strong><time datetime="${stamp(s.finish)}">${fmt(s.finish,true)}</time></div>
       </div>
       ${entry(roubles(days*space.rate),edit('spot','парковку',space.title),roubles(space.rate)+' × '+period(days))}
-      ${entry(ride.price?roubles(ride.price):'0 ₽',edit('ride','трансфер','Трансфер'),ride.title)}
+      ${entry(ride.price?roubles(ride.price):editable?'':'0 ₽',edit('ride','трансфер',!s.ride&&editable?'Добавить трансфер':'Трансфер'),!s.ride&&editable?'От 600 ₽ за группу':ride.title)}
       ${summary&&s.ride?`<div class="t-detail">Пассажиров · ${s.people}</div>`:''}
     </div>
     <div class="rip"><span></span></div>
